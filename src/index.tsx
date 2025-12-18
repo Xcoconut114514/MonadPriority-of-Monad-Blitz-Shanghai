@@ -5,8 +5,8 @@ import { ThirdwebProvider, ConnectButton, useActiveWallet } from "thirdweb/react
 import { wrapFetchWithPayment } from "thirdweb/x402";
 import { HOST_CONFIG, monadTestnet } from "./config"; 
 
-// 🌟 修复 TS(2305) 错误：从正确路径导入钱包连接器
-import { metamaskWallet, coinbaseWallet, rainbowWallet } from "@thirdweb-dev/wallets";
+// 使用 thirdweb v5 的 createWallet API 创建钱包
+import { createWallet } from "thirdweb/wallets";
 
 // 初始化客户端
 const client = createThirdwebClient({ 
@@ -14,10 +14,11 @@ const client = createThirdwebClient({
   clientId: import.meta.env.VITE_THIRDWEB_CLIENT_ID || "YOUR_CLIENT_ID" 
 });
 
+// 使用 thirdweb v5 的钱包配置方式
 const wallets = [
-    metamaskWallet(),
-    coinbaseWallet(),
-    rainbowWallet(),
+    createWallet("io.metamask"),
+    createWallet("com.coinbase.wallet"),
+    createWallet("me.rainbow"),
 ];
 
 // --- 保持你的所有 UI 组件不变 ---
